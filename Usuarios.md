@@ -48,3 +48,21 @@ Y guardas los cambios con:
 
 ### 1.2. Crear un nuevo usuario
 
+Para crear un nuevo usuario, puedes emplear el siguiente comando especificando: nombre de usuario, contraseña y correo electrónico. Por ejemplo, supongamos que quieres crear un usuario con la siguiente información:
+
+* Usuario: yess
+* Contraseña: 123
+* email: yess@hotmail.com
+
+>    `[6] user.objects.create_user(username="yess", password="123", email="yess@hotmail.com")`
+
+Por defecto, el usuario creado será del tipo _Cliente_, es decir: no tiene permisos de administrador para hacer registros en base de datos. Si deseas que el usuario creado sea de tipo __Administrador__, deberás emplear los siguientes pasos:
+
+>    `[7] yess = user.objects.get(username="yess")`
+
+>    `[8] yess.is_staff = True`
+
+>    `[9] yess.is_superuser = True`
+
+>    `[10] yess.save()`
+
