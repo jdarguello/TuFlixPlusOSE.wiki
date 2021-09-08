@@ -17,17 +17,16 @@ Django cuenta, por defecto, con un módulo de registro de usuarios, a través de
 
 En los subcapítulos posteriores, puedes utilizar el `shell` de django para realizar pruebas con el modelo de usuario base. Recuerda que para acceder al `shell`, sólo debes escribir en consola, en la dirección del proyecto Django:
 
-```
-$python manage.py shell
-```
+
+>    `$python manage.py shell`
+
 
 En la primera línea, debes importar la librería de la siguiente forma:
 
-```
-[1] from django.contrib.auth import get_user_model
 
-[2] user = get_user_model()
-```
+>    `[1] from django.contrib.auth import get_user_model`
+
+>    `[2] user = get_user_model()`
 
 ### 1.1. Obtener usuario específico
 
