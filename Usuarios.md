@@ -13,7 +13,7 @@ El módulo de _Usuarios_ contiene la lógica que permite la autenticación de us
 
 ## 1. User model
 
-Django cuenta, por defecto, con un módulo de registro de usuarios, a través de la librería `django.contrib.auth`, mediante la clase `get_user_model` con la que es posible guardar y registrar nuevos usuarios; bien sea de tipo administrador o cliente. Por esta razón, el módulo de usuarios  La clase `get_user_model` es la clave para acceder a la información de todos los usuarios de la aplicación web, además de permitir el registro.
+Django cuenta, por defecto, con un módulo de registro de usuarios, a través de la librería `django.contrib.auth`, mediante la clase `get_user_model` con la que es posible guardar y registrar nuevos usuarios; bien sea de tipo administrador o cliente. Por esta razón, el módulo de usuarios __no requiere__ de emplear el archivo _models.py_. La clase `get_user_model` es la clave para acceder a la información de todos los usuarios de la aplicación web, además de permitir el registro.
 
 En los subcapítulos posteriores, puedes utilizar el `shell` de django para realizar pruebas con el modelo de usuario base. Recuerda que para acceder al `shell`, sólo debes escribir en consola, en la dirección del proyecto Django:
 
@@ -34,4 +34,17 @@ Supongamos que tienes dos usuarios registrados: __juand__ y __yesik__. Para obte
 
 >    `[3] yesik = user.objects.get(username="yesik")`
 
-En este punto, tendrás el objeto de usuario `yesik`, a la c
+En este punto, tendrás el objeto de usuario `yesik` a la que podrás utilizar y emplear los diferentes métodos y atributos existentes de la clase `User`. Toda la documentación pertinente la encontrarás en el [siguiente enlace](https://docs.djangoproject.com/en/3.2/ref/contrib/auth/).
+
+Entre las acciones más relevantes que puedes aplicar, se destacan: cambiar la contraseña de un usuario, a través del método `set_password(nueva_contra)`; chequear si la contraseña escrita es correcta, a través de `check_password(contra)`; definir, o conocer, si el usuario se encuentra autenticado, a través del atributo `is_authenticated`; o, finalmente, si el usuario es de tipo administrador o cliente, mediante `is_superuser`.
+
+Si, por ejemplo, deseas cambiar la contraseña de un usuario, para este caso de ejemplo, de __yesik__, puedes emplear el comando:
+
+>    `[4] yesik.set_password("nuevaContra123")`
+
+Y guardas los cambios con: 
+
+>    `[5] yesik.save()`
+
+### 1.2. Crear un nuevo usuario
+
