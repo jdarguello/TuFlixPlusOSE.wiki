@@ -52,7 +52,7 @@ Para crear un nuevo usuario, puedes emplear el siguiente comando especificando: 
 
 * Usuario: yess
 * Contraseña: 123
-* email: yess@hotmail.com
+* Email: yess@hotmail.com
 
 >    `[6] user.objects.create_user(username="yess", password="123", email="yess@hotmail.com")`
 
