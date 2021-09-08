@@ -30,4 +30,8 @@ En la primera línea, debes importar la librería de la siguiente forma:
 
 ### 1.1. Obtener usuario específico
 
-Para obtener la información de un usuario particular, por ejemplo el 
+Supongamos que tienes dos usuarios registrados: __juand__ y __yesik__. Para obtener la información de un usuario particular, puedes utilizar el siguiente comando:
+
+>    `[3] yesik = user.objects.get(username="yesik")`
+
+En este punto, tendrás el objeto de usuario `yesik`, a la c
