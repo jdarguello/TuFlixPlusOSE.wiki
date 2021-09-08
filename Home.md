@@ -26,3 +26,13 @@ TuFlixPlusOSE
 |   |       |    urls.py
 |   |       |    views.py
 ```
+
+Cada módulo contiene, como mínimo, una serie de archivos Python por defecto, entre ellos se destacan: `models.py`, `views.py`, `urls.py`, `admin.py`, `apps.py` y `tests.py`. En la presente sección, se brindará una descripción general sobre cada archivo.
+
+## 1. models.py
+
+Se trata del CRUD del proyecto Django. Desarrolla la comunicación con la base de datos a través de la librería base `django.db`, a través de la clase `models`. Sopota los principales sistemas de gestión de bases de datos relacionales, entre ellos: PostgreSQL, MySQL, MariaDB y SQLite. La información detallada de cómo funciona la podrás encontrar en [este enlace](https://docs.djangoproject.com/en/3.2/topics/db/models/).
+
+## 2. views.py
+
+Contiene la lógica
