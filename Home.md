@@ -10,19 +10,19 @@ TuFlixPlusOSE
 │   LICENSE    
 │
 └───TuFlix
-│   └─── manage.py
+│   |    manage.py
 |   └─── TuFlix
-|   |       └─── __init__.py
-|   |       └─── asgi.py
-|   |       └─── settings.py
-|   |       └─── urls.py
-|   |       └─── wsgi.py
+|   |       |    __init__.py
+|   |       |    asgi.py
+|   |       |    settings.py
+|   |       |    urls.py
+|   |       |    wsgi.py
 |   └─── Usuarios
-|   |       └─── __init__.py
-|   |       └─── admin.py
-|   |       └─── apps.py
-|   |       └─── models.py
-|   |       └─── tests.py
-|   |       └─── urls.py
-|   |       └─── views.py
+|   |       |    __init__.py
+|   |       |    admin.py
+|   |       |    apps.py
+|   |       |    models.py
+|   |       |    tests.py
+|   |       |    urls.py
+|   |       |    views.py
 ```
