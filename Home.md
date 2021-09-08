@@ -31,7 +31,7 @@ Cada módulo contiene, como mínimo, una serie de archivos Python por defecto, e
 
 ## 1. models.py
 
-Se trata del CRUD del proyecto Django. Desarrolla la comunicación con la base de datos a través de la librería base `django.db`, a través de la clase `models`. Sopota los principales sistemas de gestión de bases de datos relacionales, entre ellos: PostgreSQL, MySQL, MariaDB y SQLite. La información detallada de cómo funciona la podrás encontrar en [este enlace](https://docs.djangoproject.com/en/3.2/topics/db/models/).
+Se trata del CRUD del proyecto Django. Desarrolla la comunicación con la base de datos mediante la librería base `django.db`, a través de la clase `models`. Sopota los principales sistemas de gestión de bases de datos relacionales, entre ellos: PostgreSQL, MySQL, MariaDB y SQLite. La información detallada de cómo funciona la podrás encontrar en [este enlace](https://docs.djangoproject.com/en/3.2/topics/db/models/).
 
 ## 2. views.py
 
