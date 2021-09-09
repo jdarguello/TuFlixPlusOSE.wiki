@@ -221,7 +221,7 @@ class SerializerPerfilUsuario(ModelSerializer):
 Si se creó una clase de usuario personalizado en `models.py`, entonces el serializador se podría crear de la siguiente forma:
 
 ```
-from Usuarios.models import *
+from Usuarios.models import PerfilUsuario
 
 class SerializerPerfilUsuario(ModelSerializer):
     class Meta:
@@ -254,4 +254,8 @@ class SerializerPerfilUsuario(ModelSerializer):
 ## 4. views.py
 
 Para la comunicación con frontend usaremos `rest_framework` para la creación de las API's. Para ello, se usarán las clases `APIView` y `Response` de `rest_framework.views` y `rest_framework.response`, respectivamente. `APIView` permite un mayor control de la lógica a través de métodos GET y POST, principalmente.
+
+
+
+## 5. urls.py
 
