@@ -6,6 +6,7 @@ El módulo de _Usuarios_ contiene la lógica que permite la autenticación de us
 |       |    admin.py
 |       |    apps.py
 |       |    models.py
+|       |    serializers.py
 |       |    tests.py
 |       |    urls.py
 |       |    views.py
@@ -22,6 +23,14 @@ INSTALLED_APPS = [
 ]
 ```
 
+Como trabajaremos con API's, si no tenemos registrado `rest_framework` en esta sección, también deberíamos hacerlo:
+
+```
+INSTALLED_APPS = [
+    ...,
+    'rest_framework'
+]
+```
 
 ## 2. models.py
 
@@ -38,7 +47,7 @@ from django.db import models
 from django.contrib.auth.models import AbstractBaseUser
 from django.contrib.auth.models import PermissionsMixin
 
-class PerfilUsuarios(AbstractBaseUser, PermissionsMixin):
+class PerfilUsuario(AbstractBaseUser, PermissionsMixin):
     #Genera tabla SQL de los usuarios en el sistema
     email = models.EmailField(max_length=255, unique=True)
     name = models.CharField(max_length=255)
