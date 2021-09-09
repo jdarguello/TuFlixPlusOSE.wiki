@@ -79,8 +79,13 @@ class ManagerUsuario(BaseUserManager):
 
 Estas dos clases deben estar contenidas en `models.py`.
 
-### 1.1.2. Configuración `settings.py`
+#### 1.1.2. Configuración `settings.py`
 
+Para hacer efectiva la nueva metodología de usuario personalizado, debes escribir la siguiente línea de código dentro de `settings.py`:
+
+```
+AUTH_USER_MODEL = 'Usuarios.PerfilUsuario'
+```
 
 ### 1.2. Usuario django por defecto
 
