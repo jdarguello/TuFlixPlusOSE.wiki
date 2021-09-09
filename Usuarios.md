@@ -14,7 +14,7 @@ El módulo de _Usuarios_ contiene la lógica que permite la autenticación de us
 
 ## 1. Configuración inicial
 
-Al crearse una nueva aplicación, lo primero que debes hacer es registrarla en `settings.py`, en la sección `INSTALLED_APPS`; para este caso, sería:
+Al crearse una nueva aplicación, lo primero que debes hacer es registrarla en `settings.py`, en la sección `INSTALLED_APPS`. Para este caso sería:
 
 ```
 INSTALLED_APPS = [
@@ -171,8 +171,87 @@ Por defecto, el usuario creado será del tipo _Cliente_, es decir: no tiene perm
 
 ## 3. serializers.py
 
-Para el desarrollo de la conexión mediante API's, en este archivo facilitaremos la conversión de diccionarios Python a archivos JSON y viceversa. Para ello, emplearemos la clase `ModelSerializer`, de la librería `rest_framework.serializers`.
+Para el desarrollo de la conexión mediante API's, en este archivo facilitaremos la conversión de diccionarios Python a archivos JSON y viceversa. Para ello, emplearemos la clase `ModelSerializer`, de la librería `rest_framework.serializers`. El serializador que construiremos depende de si se usará el modelo usuario de django _por defecto_ o si se trata de un modelo _personalizado_.
+
+Independientemente del que se haya escogido, importamos la clase de la siguiente forma:
+
+```
+from rest_framework.serializers import ModelSerializer
+```
+
+### 3.1. Modelo usuario _por defecto_
+
+Si empleamos el modelo usuario por defecto de django, entonces el serializador podría tomar la siguiente forma:
+
+```
+from django.contrib.auth import get_user_model
+
+PerfilUsuario = get_user_model()
+
+class SerializerPerfilUsuario(ModelSerializer):
+    class Meta:
+        model = PerfilUsuario
+        fields = "__all__"
+        extra_kwargs = {
+            'password': {
+                'write_only': True, 
+                'style': {'input_type': 'password'}
+            }
+        }
+
+    def create(self, validated_data):
+        #Crea y retorna nuevo usuario
+        user = PerfilUsuario.objects.create_user(
+            email=validated_data["email"],
+            name = validated_data["name"],
+            password = validated_data["password"]
+        )
+
+    def update(self, instance, validated_data):
+        #Actualiza cuenta de usuario
+        if 'password' in validated_data:
+            #Actualiza contraseña
+            instance.set_password(validated_data.pop("password"))
+        return super().update(instance, validated_data)
+
+```
+
+### 3.2. Modelo de usuario _personalizado_
+
+Si se creó una clase de usuario personalizado en `models.py`, entonces el serializador se podría crear de la siguiente forma:
+
+```
+from Usuarios.models import *
+
+class SerializerPerfilUsuario(ModelSerializer):
+    class Meta:
+        model = PerfilUsuario
+        fields = "__all__"
+        extra_kwargs = {
+            'password': {
+                'write_only': True, 
+                'style': {'input_type': 'password'}
+            }
+        }
+
+    def create(self, validated_data):
+        #Crea y retorna nuevo usuario
+        user = PerfilUsuario.objects.create_user(
+            email=validated_data["email"],
+            name = validated_data["name"],
+            password = validated_data["password"]
+        )
+
+    def update(self, instance, validated_data):
+        #Actualiza cuenta de usuario
+        if 'password' in validated_data:
+            #Actualiza contraseña
+            instance.set_password(validated_data.pop("password"))
+        return super().update(instance, validated_data)
+```
+
 
 ## 4. views.py
 
+Para la comunicación con frontend usaremos `rest_framework` para la creación de las API's. Para ello, se usarán las clases `APIView` y `Response` de `rest_framework.views` y `rest_framework.response`, respectivamente. `APIView` permite un mayor control de la lógica a través de métodos GET y POST, principalmente.
 
