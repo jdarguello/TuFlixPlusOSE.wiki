@@ -11,13 +11,25 @@ El módulo de _Usuarios_ contiene la lógica que permite la autenticación de us
 |       |    views.py
 ```
 
-## 1. models.py
+## 1. Configuración inicial
+
+Al crearse una nueva aplicación, lo primero que debes hacer es registrarla en `settings.py`, en la sección `INSTALLED_APPS`; para este caso, sería:
+
+```
+INSTALLED_APPS = [
+    ...,
+    'Usuarios'
+]
+```
+
+
+## 2. models.py
 
 Existen dos formas de trabajar con un módulo de usuarios: creando usuarios _personalizados_ o mediante el módulo de usuarios por defecto de django.
 
-### 1.1. Usuario personalizado
+### 2.1. Usuario personalizado
 
-#### 1.1.1. Clases de usuario
+#### 2.1.1. Clases de usuario
 
 Puedes crear usuarios personalizados a tu gusto, en donde se especifique diferente tipo de información de interés. Para ello, es necesario utilizar las clases `AbstractBaseUser` y `PermissionsMixin`, provenientes de `django.contrib.auth.models`. Un ejemplo del modelo de usuario personalizado se muestra a continuación:
 
@@ -26,20 +38,20 @@ from django.db import models
 from django.contrib.auth.models import AbstractBaseUser
 from django.contrib.auth.models import PermissionsMixin
 
-class PerfilUsuario(AbstractBaseUser, PermissionsMixin):
+class PerfilUsuarios(AbstractBaseUser, PermissionsMixin):
     #Genera tabla SQL de los usuarios en el sistema
     email = models.EmailField(max_length=255, unique=True)
-    nombre = models.CharField(max_length=255)
+    name = models.CharField(max_length=255)
     is_active=models.BooleanField(default=True)
     is_staff = models.BooleanField(default=False)
 
     objects = ManagerUsuario()
 
     USERNAME_FIELD = "email"
-    REQUIRED_FIELDS = ["nombre"]
+    REQUIRED_FIELDS = ["name"]
 
     def getNombre(self):
-        return self.nombre
+        return self.name
 
     def __str__(self):
         return self.email
@@ -55,20 +67,20 @@ class ManagerUsuario(BaseUserManager):
         Manager de perfiles de usuario -> Permite manipular, a través de funciones, los objetos creados
                                           con la clase 'PerfilUsuario'
     """
-    def create_user(self, email, nombre, password=None):
+    def create_user(self, email, name, password=None):
         #Creación de nuevos usuarios
         if not email:
             raise ValueError("Debes especificar un email")
         email = self.normalize_email(email)
-        user = self.model(email=email, name=nombre)
+        user = self.model(email=email, name=name)
 
         user.set_password(password)
         user.save(using=self._db)
 
         return user
     
-    def create_superuser(self, email, nombre, password):
-        user = self.create_user(email, nombre, password)
+    def create_superuser(self, email, name, password):
+        user = self.create_user(email, name, password)
 
         user.is_superuser = True
         user.is_staff = True
@@ -79,7 +91,7 @@ class ManagerUsuario(BaseUserManager):
 
 Estas dos clases deben estar contenidas en `models.py`.
 
-#### 1.1.2. Configuración `settings.py`
+#### 2.1.2. Configuración `settings.py`
 
 Para hacer efectiva la nueva metodología de usuario personalizado, debes escribir la siguiente línea de código dentro de `settings.py`:
 
@@ -87,11 +99,11 @@ Para hacer efectiva la nueva metodología de usuario personalizado, debes escrib
 AUTH_USER_MODEL = 'Usuarios.PerfilUsuario'
 ```
 
-#### 1.1.3. Migraciones
+#### 2.1.3. Migraciones
 
 Para efectuar los cambios en base de datos, es necesario crear las migraciones a través de los comandos: `python manage.py makemigrations` y `python manage.py migrate`.
 
-### 1.2. Usuario django por defecto
+### 2.2. Usuario django por defecto
 
 Django cuenta, por defecto, con un módulo de registro de usuarios, a través de la librería `django.contrib.auth`, mediante la clase `get_user_model` con la que es posible guardar y registrar nuevos usuarios; bien sea de tipo administrador o cliente. Por esta razón, el módulo de usuarios __no requiere__ de emplear el archivo _models.py_. La clase `get_user_model` es la clave para acceder a la información de todos los usuarios de la aplicación web, además de permitir el registro.
 
@@ -108,7 +120,7 @@ En la primera línea, debes importar la librería de la siguiente forma:
 
 >    `[2] user = get_user_model()`
 
-#### 1.2.1. Obtener usuario específico
+#### 2.2.1. Obtener usuario específico
 
 Supongamos que tienes dos usuarios registrados: __juand__ y __yesik__. Para obtener la información de un usuario particular, puedes utilizar el siguiente comando:
 
@@ -126,7 +138,7 @@ Y guardas los cambios con:
 
 >    `[5] yesik.save()`
 
-#### 1.2.2. Crear un nuevo usuario
+#### 2.2.2. Crear un nuevo usuario
 
 Para crear un nuevo usuario, puedes emplear el siguiente comando especificando: nombre de usuario, contraseña y correo electrónico. Por ejemplo, supongamos que quieres crear un usuario con la siguiente información:
 
