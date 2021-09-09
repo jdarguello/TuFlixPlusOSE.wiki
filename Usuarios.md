@@ -87,6 +87,10 @@ Para hacer efectiva la nueva metodología de usuario personalizado, debes escrib
 AUTH_USER_MODEL = 'Usuarios.PerfilUsuario'
 ```
 
+#### 1.1.3. Migraciones
+
+Para efectuar los cambios en base de datos, es necesario crear las migraciones a través de los comandos: `python manage.py makemigrations` y `python manage.py migrate`.
+
 ### 1.2. Usuario django por defecto
 
 Django cuenta, por defecto, con un módulo de registro de usuarios, a través de la librería `django.contrib.auth`, mediante la clase `get_user_model` con la que es posible guardar y registrar nuevos usuarios; bien sea de tipo administrador o cliente. Por esta razón, el módulo de usuarios __no requiere__ de emplear el archivo _models.py_. La clase `get_user_model` es la clave para acceder a la información de todos los usuarios de la aplicación web, además de permitir el registro.
