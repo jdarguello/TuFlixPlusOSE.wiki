@@ -256,6 +256,41 @@ class SerializerPerfilUsuario(ModelSerializer):
 
 Para la comunicación con frontend usaremos `rest_framework` para la creación de las API's. Para ello, se usarán las clases `APIView` y `Response` de `rest_framework.viewsets` y `rest_framework.response`, respectivamente. `ModelViewSet` permite un mayor control de la lógica a través de métodos GET y POST, principalmente.
 
+```
+from django.http.response import HttpResponse
+from rest_framework.viewsets import ModelViewSet
+from rest_framework.response import Response
+from rest_framework import authentication, permissions
+
+from Usuarios.serializers import SerializerPerfilUsuario
+from Usuarios.models import PerfilUsuario
+from Usuarios.permissions import ActualizarPerfil
+
+
+class Usuarios(ModelViewSet):
+    serializer_class = SerializerPerfilUsuario
+    authentication_classes = [authentication.TokenAuthentication]
+    #permission_classes = [permissions.IsAdminUser]
+    permission_classes = [ActualizarPerfil]
+    queryset = PerfilUsuario.objects.all()
+```
 
 ## 5. urls.py
 
+Finalmente, para observar la funcionalidad de los usuarios, modificaremos los `urls.py` de la siguiente forma:
+
+```
+from django.urls import path, include
+from Usuarios.views import *
+
+#routers
+from rest_framework.routers import DefaultRouter
+router = DefaultRouter()
+router.register('lista', Usuarios)
+
+
+
+urlpatterns = [
+    path('', include(router.urls))
+]
+```
