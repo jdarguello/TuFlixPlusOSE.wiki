@@ -6,6 +6,7 @@ El módulo de _Usuarios_ contiene la lógica que permite la autenticación de us
 |       |    admin.py
 |       |    apps.py
 |       |    models.py
+|       |    permissions.py
 |       |    serializers.py
 |       |    tests.py
 |       |    urls.py
@@ -253,8 +254,7 @@ class SerializerPerfilUsuario(ModelSerializer):
 
 ## 4. views.py
 
-Para la comunicación con frontend usaremos `rest_framework` para la creación de las API's. Para ello, se usarán las clases `APIView` y `Response` de `rest_framework.views` y `rest_framework.response`, respectivamente. `APIView` permite un mayor control de la lógica a través de métodos GET y POST, principalmente.
-
+Para la comunicación con frontend usaremos `rest_framework` para la creación de las API's. Para ello, se usarán las clases `APIView` y `Response` de `rest_framework.viewsets` y `rest_framework.response`, respectivamente. `ModelViewSet` permite un mayor control de la lógica a través de métodos GET y POST, principalmente.
 
 
 ## 5. urls.py
