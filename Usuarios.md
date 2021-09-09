@@ -158,3 +158,11 @@ Por defecto, el usuario creado será del tipo _Cliente_, es decir: no tiene perm
 
 >    `[10] yess.save()`
 
+
+## 3. serializers.py
+
+Para el desarrollo de la conexión mediante API's, en este archivo facilitaremos la conversión de diccionarios Python a archivos JSON y viceversa. Para ello, emplearemos la clase `ModelSerializer`, de la librería `rest_framework.serializers`.
+
+## 4. views.py
+
+
