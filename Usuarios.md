@@ -13,6 +13,10 @@ El módulo de _Usuarios_ contiene la lógica que permite la autenticación de us
 
 ## 1. User model
 
+Existen dos formas de trabajar con un módulo de usuarios: usuarios _personalizados_ o mediante el módulo de usuarios por defecto de django.
+
+### 1.2. Usuario django por defecto
+
 Django cuenta, por defecto, con un módulo de registro de usuarios, a través de la librería `django.contrib.auth`, mediante la clase `get_user_model` con la que es posible guardar y registrar nuevos usuarios; bien sea de tipo administrador o cliente. Por esta razón, el módulo de usuarios __no requiere__ de emplear el archivo _models.py_. La clase `get_user_model` es la clave para acceder a la información de todos los usuarios de la aplicación web, además de permitir el registro.
 
 En los subcapítulos posteriores, puedes utilizar el `shell` de django para realizar pruebas con el modelo de usuario base. Recuerda que para acceder al `shell`, sólo debes escribir en consola, en la dirección del proyecto Django:
@@ -28,7 +32,7 @@ En la primera línea, debes importar la librería de la siguiente forma:
 
 >    `[2] user = get_user_model()`
 
-### 1.1. Obtener usuario específico
+#### 1.2.1. Obtener usuario específico
 
 Supongamos que tienes dos usuarios registrados: __juand__ y __yesik__. Para obtener la información de un usuario particular, puedes utilizar el siguiente comando:
 
@@ -46,7 +50,7 @@ Y guardas los cambios con:
 
 >    `[5] yesik.save()`
 
-### 1.2. Crear un nuevo usuario
+#### 1.2.2. Crear un nuevo usuario
 
 Para crear un nuevo usuario, puedes emplear el siguiente comando especificando: nombre de usuario, contraseña y correo electrónico. Por ejemplo, supongamos que quieres crear un usuario con la siguiente información:
 
