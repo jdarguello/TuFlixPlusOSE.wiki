@@ -28,7 +28,8 @@ Como trabajaremos con API's, si no tenemos registrado `rest_framework` en esta s
 ```
 INSTALLED_APPS = [
     ...,
-    'rest_framework'
+    'rest_framework',
+    'rest_framework.authtoken'
 ]
 ```
 
