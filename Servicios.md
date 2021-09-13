@@ -228,5 +228,34 @@ class Actor (models.Model):
 
 Es claro que existen actores que han trabajado tanto en series como películas; es por ello que utilizamos la relación `ManyToManyField` para los atributos `series` y `peliculas` de cada actor individual. A su vez, un dato estadístico que podría ser de interés, para conocer la popularidad que da un actor a una serie o película, es el número de _likes_ y _vistas_ que aporta.
 
-## 3. serializers.py
+## 3. Categoría
 
+Hace explícita la subdivisión del contenido de TúFlix+. Para este caso: adultos y niños.
+
+### 3.1. serializers.py
+
+El serializador desarrollado se muestra a continuación:
+
+```
+from rest_framework.serializers import ModelSerializer
+from Servicios.models import *
+
+class CategoriaSerial(ModelSerializer):
+    class Meta:
+        model = Categoria
+        fields = '__all__'
+```
+
+El `ModelSerializer` se emplea por su facilidad de serializar los modelos de la base de datos. La clase `Meta` se emplea para brindar una configuración personalizada a nuestra clase. Para este caso particular, para especificar el modelo de base de datos (`Categoria`) y los campos específicos que se desean serializar; para este caso particular, todos los campos: `'__all__'`.
+
+### 3.2. views.py
+
+En esta sección, se especifica la lógica de la serialización de los datos. La categoría sólo se utilizará en un contexto informativo en la 
+
+```
+class CategoriaView(ModelViewSet):
+    serializer_class = CategoriaSerial
+    authentication_classes = (authentication.TokenAuthentication,)
+    permission_classes = (permissions.IsAuthenticatedOrReadOnly,)
+    queryset = Categoria.objects.all()
+```
