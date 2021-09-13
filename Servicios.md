@@ -29,6 +29,24 @@ INSTALLED_APPS = [
 ]
 ```
 
+La configuración básica de `REST_FRAMEWORK` es la siguiente; si todavía no la tienes añadida en `settings.py`, deberás hacerlo:
+
+```
+REST_FRAMEWORK = {
+    'DEFAULT_PERMISSION_CLASSES': [
+        'rest_framework.permissions.AllowAny',
+    ],
+    'DEFAULT_AUTHENTICATION_CLASSES': (
+        'rest_framework_jwt.authentication.JSONWebTokenAuthentication',
+        'rest_framework.authentication.SessionAuthentication',
+        'rest_framework.authentication.BasicAuthentication',
+    ),
+    'DEFAULT_PARSER_CLASSES': [
+        'rest_framework.parsers.JSONParser',
+    ]
+}
+```
+
 ## 2. models.py
 
 En esta etapa se define la forma en cómo se almacenará la información de los servicios en base de datos. Para ello, se inicia con la categoría principal del contenido: adultos y niños.
@@ -228,11 +246,28 @@ class Actor (models.Model):
 
 Es claro que existen actores que han trabajado tanto en series como películas; es por ello que utilizamos la relación `ManyToManyField` para los atributos `series` y `peliculas` de cada actor individual. A su vez, un dato estadístico que podría ser de interés, para conocer la popularidad que da un actor a una serie o película, es el número de _likes_ y _vistas_ que aporta.
 
-## 3. Categoría
+## 3. urls.py
+
+Se incluyen las urls _locales_ de nuestra aplicación `Servicios` de la siguiente forma:
+
+```
+from django.contrib import admin
+from django.urls import path, include
+
+urlpatterns = [
+    path('admin/', admin.site.urls),
+    path('servicios/api/', include('Servicios.urls'))
+]
+
+```
+
+La dirección 'servicios/api' será la dirección global de las urls locales que se trabajarán en la aplicación `Servicios`.
+
+## 4. Categoría
 
 Hace explícita la subdivisión del contenido de TúFlix+. Para este caso: adultos y niños.
 
-### 3.1. serializers.py
+### 4.1. serializers.py
 
 El serializador desarrollado se muestra a continuación:
 
@@ -248,9 +283,9 @@ class CategoriaSerial(ModelSerializer):
 
 El `ModelSerializer` se emplea por su facilidad de serializar los modelos de la base de datos. La clase `Meta` se emplea para brindar una configuración personalizada a nuestra clase. Para este caso particular, para especificar el modelo de base de datos (`Categoria`) y los campos específicos que se desean serializar; para este caso particular, todos los campos: `'__all__'`.
 
-### 3.2. views.py
+### 4.2. views.py
 
-En esta sección, se especifica la lógica de la serialización de los datos. La categoría sólo se utilizará en un contexto informativo en la 
+En esta sección, se especifica la lógica de la serialización de los datos. La categoría sólo se utilizará en un contexto informativo por parte de nuestros clientes, por lo que emplearemos `authentication_classes` y `permission_classes`. En cuanto a la autenticación, se empleará el método `TokenAuthentication` para especificar que la autenticación será a través de _tokens_ (valores de texto genéricos, largos y difíciles de predecir por parte de hackers). En la sección de permisos (`permission_classes`), sólo permitirá editar las categorías si, y sólo si, el usuario está autenticado mediante token; de lo contrario, sólo podrá leer el contenido.
 
 ```
 class CategoriaView(ModelViewSet):
@@ -259,3 +294,42 @@ class CategoriaView(ModelViewSet):
     permission_classes = (permissions.IsAuthenticatedOrReadOnly,)
     queryset = Categoria.objects.all()
 ```
+
+### 4.3. urls.py
+
+Para poder acceder al contenido de las categorías, se especifica la ruta de la siguiente forma:
+
+```
+from django.urls import path, include
+from rest_framework.routers import DefaultRouter
+
+from Servicios.views import *
+
+router = DefaultRouter()
+router.register('categoria', CategoriaView)
+
+urlpatterns = [
+    path('basics/', include(router.urls)),
+]
+```
+
+Se utilizará la clase `DefualtRouter` para la creación del objeto `router`. Este objeto cumple la función de identificar los métodos recibidos por parte de los usuarios. Es ampliamente usado en `rest_framework` a través de objetos de tipo `viewsets`. Para acceder a las categorías, la ruta global sería: `localhost:8000/servicios/api/basics/categoria`.
+
+## 5. Género
+
+Especifica el género del contenido de series o películas; por ejemplo: acción, comedia, tragedia, horror, etc.
+
+### 5.1. serializers.py
+
+En el caso de los géneros, existen atributos que se desean manejar en un contexto _privado_ debido a que se tratan de datos estadísticos internos. Por ello, se especificarán los campos del serializador que se compartirán con el frontend; para este caso: id, categoría y nombre del género.
+
+```
+class GeneroSerial(ModelSerializer):
+    class Meta:
+        model = Genero
+        fiels = ['id', 'categoria', 'nombre']
+```
+
+
+
+
