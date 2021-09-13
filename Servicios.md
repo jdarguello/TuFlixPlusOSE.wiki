@@ -4,3 +4,20 @@ Para la aplicación de _Servicios_, se aplicará la siguiente lógica:
 * Estarán listados en diferentes categorías.
 * Habrá contenido restringido a menores de edad.
 
+_Estructura:_
+
+```
+└─── Servicios
+|       |    __init__.py
+|       |    admin.py
+|       |    apps.py
+|       |    models.py
+|       |    tests.py
+|       |    urls.py
+|       |    views.py
+```
+
+## __1. models.py__
+
+
+
