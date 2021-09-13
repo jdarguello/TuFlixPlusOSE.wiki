@@ -324,12 +324,31 @@ Especifica el género del contenido de series o películas; por ejemplo: acción
 En el caso de los géneros, existen atributos que se desean manejar en un contexto _privado_ debido a que se tratan de datos estadísticos internos. Por ello, se especificarán los campos del serializador que se compartirán con el frontend; para este caso: id, categoría y nombre del género.
 
 ```
-class GeneroSerial(ModelSerializer):
+class GeneroSerial(HyperlinkedModelSerializer):
     class Meta:
         model = Genero
         fiels = ['id', 'categoria', 'nombre']
 ```
 
+Se utiliza el `HyperlinkedModelSerializer` debido a la relación de tipo `ForeignKey` entre la clase `Categoria` y `Genero`, explícita en `models.py`. 
 
+### 5.2. views.py
 
+Se emplea el `ModelViewSet` para simplificar el proceso de obtención de datos.
+
+```
+class GeneroView(ModelViewSet):
+    serializer_class = GeneroSerial
+    authentication_classes = (authentication.TokenAuthentication,)
+    permission_classes = (permissions.IsAuthenticatedOrReadOnly,)
+    queryset = Genero.objects.all()
+``` 
+
+### 5.3. urls.py
+
+Al igual que la categoría, se emplea el `router` para añadir la ruta de géneros de la siguiente forma:
+
+```
+router.register('genero', GeneroView)
+```
 
