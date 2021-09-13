@@ -22,6 +22,8 @@ TuFlixPlusOSE
 |   |       |    admin.py
 |   |       |    apps.py
 |   |       |    models.py
+|   |       |    permissions.py
+|   |       |    serializers.py
 |   |       |    tests.py
 |   |       |    urls.py
 |   |       |    views.py
