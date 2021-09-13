@@ -228,3 +228,5 @@ class Actor (models.Model):
 
 Es claro que existen actores que han trabajado tanto en series como películas; es por ello que utilizamos la relación `ManyToManyField` para los atributos `series` y `peliculas` de cada actor individual. A su vez, un dato estadístico que podría ser de interés, para conocer la popularidad que da un actor a una serie o película, es el número de _likes_ y _vistas_ que aporta.
 
+## 3. serializers.py
+
