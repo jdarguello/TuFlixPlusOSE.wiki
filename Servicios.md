@@ -1,6 +1,6 @@
 Para la aplicación de _Servicios_, se aplicará la siguiente lógica:
 
-* Todos los usuarios pueden ver todos los servicios pero NO acceder a ellos a menos que los haya comprado. Excepto aquellos que sean denominados gratuitos por los usuarios de tipo administrador.
+* Todos los usuarios pueden ver todos los servicios pero NO acceder a ellos a menos que los haya comprado. Excepto aquellos que sean denominados gratuitos por los usuarios de tipo administrador y que estén destinados a tener publicidad en su contenido.
 * Estarán listados en diferentes categorías.
 * Habrá contenido restringido a menores de edad.
 
@@ -18,7 +18,213 @@ _Estructura:_
 |       |    views.py
 ```
 
-## __1. models.py__
+## 1. Configuración inicial
 
+Para el correcto funcionamiento de la aplicación de servicios, se debe agregar a la zona de `INSTALLED_APPS` en `settings.py` de la siguiente forma:
 
+```
+INSTALLED_APPS = [
+    ...,
+    'Servicios'
+]
+```
+
+## 2. models.py
+
+En esta etapa se define la forma en cómo se almacenará la información de los servicios en base de datos. Para ello, se inicia con la categoría principal del contenido: adultos y niños.
+
+```
+from django.db import models
+
+class Categoria(models.Model):
+    nombre = models.CharField(max_length=50)
+
+    def __str__(self):
+        return self.nombre
+```
+
+En este punto, el único atributo estipulado, por ahora (puede cambiar en el futuro), será el nombre de la categoría. Si el contenido es de adultos o de niños, se subdividen las series y películas mediante géneros: comedia, suspenso, aventuras, etc.
+
+```
+class Genero(models.Model):
+    categoria = models.ForeignKey(Categoria, on_delete=models.CASCADE)
+    nombre = models.CharField(max_length=200)
+    numVistas = models.IntegerField(default=0)
+    numLikes = models.IntegerField(default=0)
+
+    class Meta:
+        ordering = ['nombre']
+
+    def __str__(self):
+        return self.nombre
+    
+    def like(self):
+        self.numLikes += 1
+        self.save()
+    
+    def dislike(self):
+        self.numLikes -= 1
+        self.save()
+    
+    def nuevaVista(self):
+        self.numVistas += 1
+        self.save()
+```
+
+La clase `Genero` presenta diversa información de interés. Además de establecer una relación con la clase `Categoria`, tiene estipulado un número de vistas y likes, con sus respectivos métodos de actualización de vistas y likes. Esta información estadística es de vital importancia para la gerencia de TúFlix debido a que permite acotar a su público objetivo. De este modo, se puede saber qué tipo de inversiones hacer, si invertir en películas o series de acción o de drama; saber a qué contenido orientar su publicidad en redes sociales, etc. 
+
+La clase `Meta` se trata de una metaclase que permite realizar una configuración específica de la clase `Genero`. Para este caso particular, cumple el objetivo de ordenar los géneros en orden alfabético, dependiendo de su nombre.
+
+Las series y películas tienen muchas características en común, entre ellas se destacan: tienen un nombre, pueden tener múltiples géneros, tienen datos de seguimiento como número de likes y de vistas. La diferencia principal radica en que la Serie está compuesta por capítulos. Es debido a ello que tomaremos la clase `Serie` como "molde" para la creación de la clase `Pelicula` mediante relación de herencia.
+
+```
+class Serie (models.Model):
+    nombre = models.CharField(max_length=200)
+    genero = models.ManyToManyField(Genero)
+    numVistas = models.IntegerField(default=0)
+    numLikes = models.IntegerField(default=0)
+
+    class Meta:
+        ordering = ['nombre']
+
+    def __str__(self):
+        return self.nombre
+    
+    def like(self):
+        generos = self.genero.all() #Obtiene todos los géneros
+        for genero in generos:
+            genero.like()
+        self.numLikes += 1
+        self.save()
+
+    def dislike(self):
+        generos = self.genero.all() 
+        for genero in generos:
+            genero.dislike()
+        self.numLikes -= 1
+        self.save()
+    
+    def nuevaVista(self):
+        generos = self.genero.all() 
+        for genero in generos:
+            genero.nuevaVista()
+        self.numVistas += 1
+        self.save()
+``` 
+
+Al igual que la clase `Genero`, la `Serie` también tiene métodos de like, dislike y nueva vista. Como una serie puede pertenecer a diferentes géneros se empleó la relación `ManyToManyField`. 
+
+```
+class Pelicula (Serie):
+    duracion = models.TimeField()
+    video = models.FileField()
+```
+Ahora, como se mencionó anteriormente, la clase `Pelicula` hereda todos los métodos y atributos de la clase `Serie`, adicionando, a su vez, dos atributos como la duración de la película y el archivo de vídeo que permitirá verla.
+
+Sabemos que las series están compuestas por _capítulos_ que, a su vez, están contenidas en _temporadas_. Es por ello que creamos la clase `Temporada`.
+
+```
+class Temporada(models.Model):
+    nombre = models.CharField(max_length=200)
+    serie = models.ForeignKey(Serie, on_delete=models.CASCADE)
+    numVistas = models.IntegerField(default=0)
+    numLikes = models.IntegerField(default=0)
+
+    class Meta:
+        ordering = ['serie']
+
+    def __str__(self):
+        return self.serie.nombre + " - " + self.nombre
+
+    @property
+    def numEpisodios(self):
+        episodios = self.episodios_set.all()
+        return len(episodios)
+    
+    def like(self):
+        self.serie.like()
+        self.numLikes += 1
+        self.save()
+
+    def dislike(self):
+        self.serie.dislike()
+        self.numLikes -= 1
+        self.save()
+    
+    def nuevaVista(self):
+        self.serie.nuevaVista()
+        self.numVistas += 1
+        self.save()
+```
+
+En cuanto al contenido de la clase `Temporada`, podemos observar que el método `numEpisodios` es distinto a lo observado anteriormente debido al decorador `@property`. Este decorador se emplea para _"convertir"_ un método en un atributo. Es decir, la forma en cómo se utiliza este método será como si fuese un atributo; por ejemplo: `temp.numEpisodios` dará la información del número de episodios de la temporada `temp`.
+
+```
+class Episodio(models.Model):
+    nombre = models.CharField(max_length=200)
+    temporada = models.ForeignKey(Temporada, on_delete=models.CASCADE)
+    duracion = models.TimeField()
+    video = models.FileField()
+    numVistas = models.IntegerField(default=0)
+    numLikes = models.IntegerField(default=0)
+
+    class Meta:
+        ordering = ['temporada']
+
+    def __str__(self):
+        return self.temporada.serie.nombre + " - " + self.temporada.nombre + " - " + self.nombre
+    
+    def like(self):
+        self.temporada.like()
+        self.numLikes += 1
+        self.save()
+
+    def dislike(self):
+        self.temporada.dislike()
+        self.numLikes -= 1
+        self.save()
+    
+    def nuevaVista(self):
+        self.temporada.nuevaVista()
+        self.numVistas += 1
+        self.save()
+```
+
+Ahora, al igual que la película, la clase `Episodio` contiene entre sus atributos la duración del vídeo y el archivo de vídeo del capítulo de la serie.
+
+Algo que también caracteriza una serie o película, y que brinda parte de su éxito, es el elenco del cual dispone. Con la clase `Actor`, podremos definir el elenco de una serie o película.
+
+```
+class Actor (models.Model):
+    nombre = models.CharField(max_length=100)
+    edad = models.IntegerField(null=True, blank=True)
+    episodios = models.ManyToManyField(Episodio, blank=True)
+    peliculas = models.ManyToManyField(Pelicula, blank=True)
+
+    class Meta:
+        ordering = ['nombre']
+
+    def __str__(self):
+        return self.nombre
+
+    @property
+    def numLikes(self):
+        likes = 0
+        for episodio in self.episodios.all():
+            likes += episodio.numLikes
+        for pelicula in self.peliculas.all():
+            likes += pelicula.numLikes
+        return likes
+    
+    @property
+    def numVistas(self):
+        numVistas = 0
+        for episodio in self.episodios.all():
+            numVistas += episodio.numVistas
+        for pelicula in self.peliculas.all():
+            numVistas += pelicula.numVistas
+        return numVistas
+```
+
+Es claro que existen actores que han trabajado tanto en series como películas; es por ello que utilizamos la relación `ManyToManyField` para los atributos `series` y `peliculas` de cada actor individual. A su vez, un dato estadístico que podría ser de interés, para conocer la popularidad que da un actor a una serie o película, es el número de _likes_ y _vistas_ que aporta.
 
