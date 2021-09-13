@@ -92,6 +92,26 @@ class Album(models.Model):
 
 * `models.ImageField()` permite almacenar imágenes en base de datos.
 
-## 2. views.py
+## 2. admin.py
+
+Sección en donde se define el contenido de la zon de administración en el servidor local (`python manage.py runserver`) mediante los modelos de la sección `models.py`. Siguiendo el ejemplo anterior:
+
+```
+from django.contrib import admin
+from .models import *
+
+admin.site.register(Musico)
+admin.site.register(Album)
+```
+
+## 3. urls.py - aplicación
+
+Se trata de las direcciones web locales de la aplicación.
+
+## 4. urls.py - proyecto
+
+
+
+## 5. views.py
 
 Contiene la lógica
