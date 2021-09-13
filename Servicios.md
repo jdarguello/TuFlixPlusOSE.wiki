@@ -324,6 +324,8 @@ Especifica el género del contenido de series o películas; por ejemplo: acción
 En el caso de los géneros, existen atributos que se desean manejar en un contexto _privado_ debido a que se tratan de datos estadísticos internos. Por ello, se especificarán los campos del serializador que se compartirán con el frontend; para este caso: id, categoría y nombre del género.
 
 ```
+from rest_framework.serializers import HyperlinkedModelSerializer
+
 class GeneroSerial(HyperlinkedModelSerializer):
     class Meta:
         model = Genero
