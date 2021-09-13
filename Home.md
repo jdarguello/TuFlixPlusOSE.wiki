@@ -39,23 +39,56 @@ Para entender la forma en cómo funciona, se realizará la explicación con base
 from django.db import models
 
 class Musico(models.Model):
-    nombre = models.CharField(max_length=100)
-    apellido = models.CharField(max_length=100)
+    nombre = models.CharField(max_length=100, null = True, blank = True)
+    apellido = models.CharField(max_length=100, null = True, blank = True)
     nombreArtistico = models.CharField(max_length=100)
+    numOyentes = models.IntegerField(default=0)
 
     def __str__(self):
         #Permite identificar el objeto 'Musico' mediante el nombre artistico
         return self.nombreArtistico
 ```
 
-La clase `Musico` permite crear objetos que contengan la información básica de artistas mediante diversos atributos: `nombre`, `apellido` y `nombreArtistico`. Conceptos generales de la clase:
+La clase `Musico` permite crear objetos que contengan la información básica de artistas mediante diversos atributos: nombre, apellido y nombre artístico y número de oyentes mensuales. Conceptos generales de la clase:
 
 * `models.Model` es la clase padre que permite crear tablas SQL de manera automática a través de los comandos `python manage.py makemigrations` y `python manage.py migrate`.
 
 * `models.CharField()` método que permite almacenar valores de texto.
 
+* `max_length` valor que representa la longitud máxima del texto a almacenar en número de caracteres.
+
+* `models.IntegerField()` método que permite almacenar números enteros.
+
+* `default` permite estipular un valor por defecto en caso de que no se brinde un valor particular en el momento de crear un objeto.
+
+* `null` define si permite almacenar valores nulos.
+
+* `blank` especifica si se permiten valores vacíos.
+
 * `__str__` se trata de un método personalizado que permite identificar objetos a través de una _palabra clave_.
 
+```
+class Album(models.Model):
+    generos = (
+        ('Rock', 'R'),
+        ('Reggaeton', 'Rg'),
+        ('Jazz', 'Jz'),
+        ('Salsa', 'S')
+    )
+    musico = models.ForeignKey(Musico, on_delete=models.CASCADE)
+    nombre = models.CharField(max_length=100)
+    genero = models.CharField(choices = generos)
+    caratula = models.ImageField(blank=True, null=True)
+    
+    def __str__(self):
+        return self.nombre + " - " + self.musico.nombreArtistico
+```
+
+* `models.ForeignKey()` estipula un enlace entre tablas SQL. Para este caso, entre un músico y su álbum. Gracias a esta conexión, es posible acceder a la información del objeto `Musico` desde un objeto tipo `Album`, como se muestra en el método `__str__`.
+
+* `choices` permite definir una serie de opciones.
+
+* `models.ImageField()` permite almacenar imágenes en base de datos.
 
 ## 2. views.py
 
