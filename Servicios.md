@@ -12,6 +12,7 @@ _Estructura:_
 |       |    admin.py
 |       |    apps.py
 |       |    models.py
+|       |    serializers.py
 |       |    tests.py
 |       |    urls.py
 |       |    views.py
